@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPD Pembelajaran Bahasa Melayu - Cyber Edition v5.1</title>
+    <style>
+        :root {
+            --bg-cyber: #0a0b10;
+            --panel-bg: rgba(20, 24, 38, 0.82);
+            --neon-blue: #00f2fe;
+            --neon-magenta: #ff007f;
+            --neon-green: #39ff14;
+            --neon-orange: #ff9900;
+            --neon-red: #ff3333;
+            --text-light: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-cyber);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 242, 254, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(255, 0, 127, 0.12) 0%, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(16, 20, 36, 0.95) 0%, rgba(10, 11, 16, 0) 100%);
+            border-bottom: 2px solid rgba(0, 242, 254, 0.2);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 242, 254, 0.15);
+        }
+
+        .header-content h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0;
+            background: linear-gradient(90deg, var(--neon-blue), #4facfe, var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .header-content p {
+            color: #8a99ad;
+            font-size: 1.05rem;
+            margin-top: 10px;
+        }
+
+        .top-nav {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(10, 11, 16, 0.7);
+            color: #fff;
+            border: 1px solid var(--neon-blue);
+            padding: 10px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px rgba(0, 242, 254, 0.2);
+        }
+
+        .nav-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        /* STYLING BIODATA: Muka Hadapan Utama (Futuristik + Intelek) */
+        .biodata-card {
+            background: linear-gradient(135deg, rgba(20, 24, 38, 0.9) 0%, rgba(10, 15, 28, 0.95) 100%);
+            border: 2px solid var(--neon-blue);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 35px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15), inset 0 0 15px rgba(0, 242, 254, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .biodata-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, rgba(0, 242, 254, 0.3));
+            animation: rotateCyber 6s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes rotateCyber {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .biodata-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+            background: rgba(10, 11, 16, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 160px;
+            height: 200px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            padding: 5px;
+            background: linear-gradient(145deg, var(--neon-blue), var(--neon-magenta));
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #141826;
+        }
+
+        .biodata-info {
+            flex: 1;
+        }
+
+        .biodata-info h2 {
+            font-size: 1.4rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid rgba(0, 242, 254, 0.3);
+            padding-bottom: 8px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        .biodata-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 12px 20px;
+            font-size: 1.05rem;
+        }
+
+        .biodata-label {
+            color: #8a99ad;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .biodata-value {
+            color: #fff;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .biodata-inner { flex-direction: column; text-align: center; padding: 20px; }
+            .biodata-grid { grid-template-columns: 1fr; gap: 5px; }
+            .profile-wrapper { width: 150px; height: 187px; }
+        }
+
+        .card {
+            background-color: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        #modul1 { border-color: rgba(255, 0, 127, 0.3); }
+        #modul2 { border-color: rgba(255, 153, 0, 0.3); }
+        #modul3 { border-color: rgba(0, 242, 254, 0.3); }
+        #modul4 { border-color: rgba(57, 255, 20, 0.3); }
+
+        .intro h2 {
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .tab-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background-color: rgba(30, 35, 54, 0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #a0aec0;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            border-color: rgba(255,255,255,0.3);
+            background-color: rgba(45, 55, 72, 0.8);
+        }
+
+        .tab-btn.active[data-target="modul1"] { background: var(--neon-magenta); color: #fff; border-color: var(--neon-magenta); box-shadow: 0 0 15px var(--neon-magenta); }
+        .tab-btn.active[data-target="modul2"] { background: var(--neon-orange); color: #fff; border-color: var(--neon-orange); box-shadow: 0 0 15px var(--neon-orange); }
+        .tab-btn.active[data-target="modul3"] { background: var(--neon-blue); color: #000; border-color: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+        .tab-btn.active[data-target="modul4"] { background: var(--neon-green); color: #000; border-color: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); }
+
+        .tab-content { display: none; animation: cyberFade 0.5s ease-out forwards; }
+        .tab-content.active { display: block; }
+
+        @keyframes cyberFade {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .module-header h2 {
+            font-size: 2rem;
+            margin: 0 0 5px 0;
+            color: #fff;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 950px) { .content-grid { grid-template-columns: 1fr; } }
+
+        .theory-box {
+            background: rgba(15, 18, 32, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .theory-box h3 { color: var(--neon-blue); margin-top: 0; border-bottom: 1px dashed rgba(0, 242, 254, 0.2); padding-bottom: 8px;}
+        .interactive-box h3 { margin-top: 0; padding-bottom: 10px;}
+
+        .interactive-box {
+            position: relative;
+            background: rgba(15, 18, 32, 0.85);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .interactive-box::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.08;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #modul1 .interactive-box::before { background-image: url('photo_6215069873956654922_x.jpg'); }
+        #modul2 .interactive-box::before { background-image: url('photo_6215069873956654924_x.jpg'); }
+        #modul3 .interactive-box::before { background-image: url('photo_6215069873956654925_x.jpg'); }
+        #modul4 .interactive-box::before { background-image: url('photo_6215069873956654923_x.jpg'); }
+
+        #modul1 .interactive-box h3 { color: var(--neon-magenta); border-bottom: 1px dashed rgba(255, 0, 127, 0.3); }
+        #modul2 .interactive-box h3 { color: var(--neon-orange); border-bottom: 1px dashed rgba(255, 153, 0, 0.3); }
+        #modul3 .interactive-box h3 { color: var(--neon-blue); border-bottom: 1px dashed rgba(0, 242, 254, 0.2); }
+        #modul4 .interactive-box h3 { color: var(--neon-green); border-bottom: 1px dashed rgba(57, 255, 20, 0.3); padding-bottom: 10px;}
+
+        .btn-action {
+            background: linear-gradient(90deg, #1f4068, #162447);
+            color: white;
+            border: 1px solid var(--neon-blue);
+            padding: 12px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-action:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .btn-audio {
+            background-color: rgba(57, 255, 20, 0.15);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-audio:hover {
+            background-color: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(10, 11, 16, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            color: #fff;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            border-color: var(--neon-blue);
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 242, 254, 0.3);
+        }
+        
+        .level-badge {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.15);
+            color: var(--neon-blue);
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid var(--neon-blue);
+            margin-right: 5px;
+        }
+
+        .simulasi-teks {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            border-left: 4px solid var(--neon-magenta);
+            text-align: justify;
+        }
+
+        .assessment-zone {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(10, 11, 16, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .assessment-zone h4 {
+            margin-top: 0;
+            color: var(--neon-orange);
+            font-size: 1.1rem;
+            text-shadow: 0 0 8px rgba(255, 153, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 153, 0, 0.2);
+            padding-bottom: 5px;
+        }
+
+        .quiz-result {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .quiz-result.betul {
+            background: rgba(57, 255, 20, 0.15);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.25);
+        }
+
+        .quiz-result.salah {
+            background: rgba(255, 51, 51, 0.15);
+            border: 1px solid var(--neon-red);
+            color: var(--neon-red);
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.25);
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 242, 254, 0.05);
+            border-left: 4px solid var(--neon-blue);
+            border-radius: 6px;
+            display: none;
+            font-size: 0.95rem;
+            color: #fff;
+            text-align: justify;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        table, th, td { border: 1px solid rgba(255,255,255,0.1); }
+        th, td { padding: 10px; text-align: left; font-size: 0.9rem; }
+        th { background-color: rgba(0, 242, 254, 0.1); color: var(--neon-blue); }
+
+        footer {
+            background-color: #06070a;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #718096;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+        footer .highlight { color: var(--neon-orange); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>OPD Pembelajaran Bahasa Melayu</h1>
+            <p>Platform Pembelajaran Interaktif & Sistem Pengujian Bersepadu Alur Kemahiran Berfikir</p>
+            
+            <nav class="top-nav">
+                <button class="nav-btn" onclick="switchTab('modul4')">Alat 1 (PAL)</button>
+                <button class="nav-btn" onclick="switchTab('modul3')">Alat 2 (5W1H)</button>
+                <button class="nav-btn" onclick="switchTab('modul1')">Alat 3 (SMB)</button>
+                <button class="nav-btn" onclick="switchTab('modul2')">Alat 4 (PMI)</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" id="content-area">
+        
+        <section class="biodata-card">
+            <div class="biodata-inner">
+                <div class="profile-wrapper">
+                    <img src="photo_6215069873956654965_y.jpg" alt="Muhammad Danish Kamil" class="profile-img">
+                </div>
+                <div class="biodata-info">
+                    <h2>Biodata Pembangun Projek</h2>
+                    <div class="biodata-grid">
+                        <div class="biodata-label">NAMA:</div>
+                        <div class="biodata-value">MUHAMMAD DANISH KAMIL BIN MOHD KHOLANI</div>
+                        
+                        <div class="biodata-label">TARIKH LAHIR:</div>
+                        <div class="biodata-value">14/10/2006</div>
+                        
+                        <div class="biodata-label">ANGKA GILIRAN:</div>
+                        <div class="biodata-value">2025152310034</div>
+                        
+                        <div class="biodata-label">INSTITUT:</div>
+                        <div class="biodata-value">IPGK RAJA MELEWAR</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card intro">
+            <h2>Apakah itu OPD?</h2>
+            <p><strong>OPD (Objek Pembelajaran Digital)</strong> merupakan sumber dan teknologi digital kompak berkesan (<em>effective</em>) untuk memetakan kepelbagaian elemen multimedia ke dalam rantaian modul pembelajaran bahasa yang interaktif dan dinamik.</p>
+        </section>
+
+        <div class="tab-container">
+            <button class="tab-btn active" data-target="modul1" onclick="switchTab('modul1')">🎧 Mendengar (SMB)</button>
+            <button class="tab-btn" data-target="modul2" onclick="switchTab('modul2')">🗣️ Bertutur (PMI)</button>
+            <button class="tab-btn" data-target="modul3" onclick="switchTab('modul3')">📖 Membaca (5W1H)</button>
+            <button class="tab-btn" data-target="modul4" onclick="switchTab('modul4')">✍️ Menulis (PAL)</button>
+        </div>
+
+        <div id="modul1" class="tab-content card active">
+            <div class="module-header">
+                <h2>Modul 1: Kemahiran Mendengar</h2>
+                <p>Model SMB (Soalan Mendaki Bukit) - <span style="color:var(--neon-magenta); font-weight:bold;">Alat 3</span></p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="theory-box">
+                    <h3>Model SMB (Soalan Mendaki Bukit)</h3>
+                    <p>Pendekatan berperingkat mengikut aras Taksonomi Bloom untuk melatih kemahiran minda mendaki dari takat pemahaman asas kepada struktur jawapan yang kritis.</p>
+                    <ul style="padding-left:20px; color:#94a3b8; font-size:0.9rem;">
+                        <li>Mengingat & Memahami</li>
+                        <li>Mengaplikasi & Menganalisis</li>
+                        <li>Menilai & Mencipta</li>
+                    </ul>
+                </div>
+                <div class="interactive-box">
+                    <h3>Simulasi Interaktif (Aktiviti Asal)</h3>
+                    <div class="simulasi-teks">
+                        <strong>Teks Isyarat Audio Suara AI (Bahasa Melayu):</strong><br>
+                        "Unit Pengurusan Bencana melaporkan limpahan air sungai yang drastik akibat hujan tanpa henti menjadi punca utama kejadian banjir kilat di Kampung Sentosa semalam."
+                    </div>
+                    <button class="btn-audio" onclick="playAudioMendengar()">🔊 Mainkan Suara AI Melayu (ms-MY)</button>
+                    
+                    <form onsubmit="prosesAktivitiM1(event)">
+                        <label><span class="level-badge">Mengingat</span> Di manakah kejadian banjir kilat itu berlaku?</label>
+                        <input type="text" id="m1-act-q1" placeholder="Taip jawapan aras rendah..." required>
+                        
+                        <label><span class="level-badge">Mengaplikasi</span> Jika anda berada di tempat kejadian, apakah tindakan pertama anda?</label>
+                        <input type="text" id="m1-act-q2" placeholder="Taip jawapan pertengahan..." required>
+
+                        <label><span class="level-badge">Menilai</span> Wajarkah tindakan yang diambil oleh penduduk kampung? Berikan alasan.</label>
+                        <textarea id="m1-act-q3" rows="2" placeholder="Taip hujah dan penilaian anda..." required></textarea>
+                        
+                        <button type="submit" class="btn-action">Hantar Draf Respon</button>
+                    </form>
+                    <div id="res-act-m1" class="result-box"></div>
+
+                    <div class="assessment-zone">
+                        <h4>Task Penilaian 1 (Pengesahan Mutlak)</h4>
+                        <form onsubmit="semakModul1(event)">
+                            <label>Sila tentukan punca utama bencana alam mengikut isyarat data audio:</label>
+                            <select id="ans-m1" required>
+                                <option value="">-- Sila Pilih Jawapan --</option>
+                                <option value="salah_1">Sistem perparitan tersumbat sepenuhnya</option>
+                                <option value="betul">Limpahan air sungai akibat hujan tanpa henti</option>
+                                <option value="salah_2">Fenomena air pasang besar di kawasan pantai</option>
+                            </select>
+                            <button type="submit" class="btn-action" style="background:linear-gradient(90deg, #ff007f, #b30059); border-color:var(--neon-magenta);">Jalankan Semakan Kognitif</button>
+                        </form>
+                        <div id="res-m1" class="quiz-result"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="modul2" class="tab-content card">
+            <div class="module-header">
+                <h2>Modul 2: Kemahiran Bertutur</h2>
+                <p>Model PMI (Plus, Minus, Interesting) - <span style="color:var(--neon-orange); font-weight:bold;">Alat 4</span></p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="theory-box">
+                    <h3>Model PMI dalam Pembelajaran</h3>
+                    <p>Sistem klasifikasi Edward de Bono untuk menapis sesuatu polemik keputusan mengikut ruang dimensi berasingan:</p>
+                    <ul style="padding-left:20px; color:#94a3b8; font-size:0.9rem;">
+                        <li><strong>P – Plus:</strong> Aspek Positif / Kelebihan</li>
+                        <li><strong>M – Minus:</strong> Aspek Negatif / Kelemahan</li>
+                        <li><strong>I – Interesting:</strong> Sudut Unik / Spekulasi Menarik</li>
+                    </ul>
+                </div>
+                <div class="interactive-box">
+                    <h3>Simulasi Interaktif (Aktiviti Asal)</h3>
+                    <p><strong>Isu Semasa:</strong> Pelaksanaan Sekolah 4 Hari Seminggu.</p>
+                    
+                    <form onsubmit="prosesAktivitiM2(event)">
+                        <label><strong>P (Plus) - Kebaikan</strong></label>
+                        <input type="text" id="m2-act-p" placeholder="Kelebihan isu ini..." required>
+                        
+                        <label><strong>M (Minus) - Kelemahan</strong></label>
+                        <input type="text" id="m2-act-m" placeholder="Kekurangan isu ini..." required>
+                        
+                        <label><strong>I (Interesting) - Menarik</strong></label>
+                        <input type="text" id="m2-act-i" placeholder="Perkara unik/persoalan..." required>
+                        
+                        <button type="button" class="btn-action" style="background:#e67e22; border-color:#d35400; margin-bottom: 5px;" onclick="alert('Mikrofon diaktifkan. Fungsi draf rakaman audio bertutur siber sedia dimula.')">🎤 Mula Rakaman Audio</button>
+                        <button type="submit" class="btn-action">📋 Jana Skrip Komposisi Lisan</button>
+                    </form>
+                    
+                    <div id="res-act-m2" class="result-box"></div>
+
+                    <div class="assessment-zone">
+                        <h4>Task Penilaian 2 (Analisis Logik Lisan)</h4>
+                        <div class="simulasi-teks" style="border-left-color: var(--neon-orange);">
+                            <strong>Hujah:</strong> "Murid berkemungkinan besar akan menjadi pasif dan hilang keupayaan kognitif jika terlalu bergantung kepada sistem kecerdasan buatan (AI)."
+                        </div>
+                        <form onsubmit="semakModul2(event)">
+                            <label>Kelaskan kedudukan hujah tersebut di dalam komponen rantaian PMI:</label>
+                            <select id="ans-m2" required>
+                                <option value="">-- Sila Pilih Klasifikasi --</option>
+                                <option value="salah_1">Plus (P) - Membawa kelebihan / manfaat</option>
+                                <option value="betul">Minus (M) - Membawa kelemahan / impak buruk</option>
+                                <option value="salah_2">Interesting (I) - Perkara unik / persoalan baharu</option>
+                            </select>
+                            <button type="submit" class="btn-action" style="background:linear-gradient(90deg, #d35400, #e67e22); border-color:var(--neon-orange);">Sahkan Nilai Logik</button>
+                        </form>
+                        <div id="res-m2" class="quiz-result"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="modul3" class="tab-content card">
+            <div class="module-header">
+                <h2>Modul 3: Kemahiran Membaca</h2>
+                <p>Model 5W1H - <span style="color:var(--neon-blue); font-weight:bold;">Alat 2</span></p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="theory-box">
+                    <h3>Sistem Teks Berita (Aplikasi 5W1H)</h3>
+                    <div class="simulasi-teks" style="border-left-color: var(--neon-blue); background: rgba(0,0,0,0.5); color: #fff;">
+                        <strong>PETIKAN BERITA UTAMA:</strong><br>
+                        "KUALA LUMPUR – Pasukan keselamatan melaporkan satu kejadian tanah runtuh berskala besar telah dikesan berlaku di lereng bukit kawasan Bukit Antarabangsa semalam. Kejadian yang mengejutkan penduduk tempatan tersebut berpunca daripada hakisan tanah yang kritikal selepas hujan lebat berterusan melanda wilayah terbabit selama tiga hari berturut-turut. Pihak berkuasa telah mengarahkan pelan pemindahan segera dilaksanakan bagi menjamin keselamatan nyawa komuniti."
+                    </div>
+                    <table>
+                        <tr><th>Kata Tanya</th><th>Fokus Maklumat</th></tr>
+                        <tr><td>What / Who</td><td>Perkara / Entiti Terlibat</td></tr>
+                        <tr><td>Where / When</td><td>Tempat / Garis Masa Kejadian</td></tr>
+                        <tr><td>Why / How</td><td>Faktor Alasan / Proses Solusi</td></tr>
+                    </table>
+                </div>
+                <div class="interactive-box">
+                    <h3>Simulasi Interaktif (Aktiviti Asal)</h3>
+                    <p style="font-size:0.9rem; color:#94a3b8;">Ekstrak maklumat teks pemahaman di sebelah ke dalam parameter borang input 5W1H:</p>
+                    
+                    <form onsubmit="prosesAktivitiM3(event)">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div><label><strong>What (Apa)</strong></label><input type="text" id="m3-act-w1" placeholder="cth: Tanah runtuh" required></div>
+                            <div><label><strong>Who (Siapa)</strong></label><input type="text" id="m3-act-w2" placeholder="cth: Pasukan keselamatan" required></div>
+                            <div><label><strong>Where (Di mana)</strong></label><input type="text" id="m3-act-w3" placeholder="cth: Bukit Antarabangsa" required></div>
+                            <div><label><strong>When (Bila)</strong></label><input type="text" id="m3-act-w4" placeholder="cth: Semalam" required></div>
+                        </div>
+                        <label><strong>Why & How (Mengapa & Bagaimana)</strong></label>
+                        <textarea id="m3-act-tx" rows="2" placeholder="Nyatakan punca kronologi di dalam teks..." required></textarea>
+                        
+                        <button type="submit" class="btn-action">✅ Log Masuk Data Pengekstrakan</button>
+                    </form>
+                    <div id="res-act-m3" class="result-box"></div>
+
+                    <div class="assessment-zone">
+                        <h4>Task Penilaian 3 (Pemetaan Kata Tanya)</h4>
+                        <form onsubmit="semakModul3(event)">
+                            <label>Berdasarkan petikan berita tersebut, tentukan parameter jawapan yang tepat bagi komponen <strong>'WHERE (Di mana)'</strong>:</label>
+                            <select id="ans-m3" required>
+                                <option value="">-- Sila Pilih Lokasi --</option>
+                                <option value="salah_1">Kuala Lumpur</option>
+                                <option value="betul">Bukit Antarabangsa</option>
+                                <option value="salah_2">Kampung Sentosa</option>
+                            </select>
+                            <button type="submit" class="btn-action" style="background:linear-gradient(90deg, #1f4068, #00f2fe); color:#000; border-color:var(--neon-blue);">Sahkan Pemetaan Lokasi</button>
+                        </form>
+                        <div id="res-m3" class="quiz-result"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="modul4" class="tab-content card">
+            <div class="module-header">
+                <h2>Modul 4: Kemahiran Menulis</h2>
+                <p>Model PAL (Punca, Akibat, Langkah) - <span style="color:var(--neon-green); font-weight:bold;">Alat 1</span></p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="theory-box">
+                    <h3>Algoritma Komposisi PAL</h3>
+                    <p>Alat berfikir berstruktur logik tinggi untuk mengembangkan draf penulisan karangan secara bersepadu berasaskan rantaian sebab dan akibat.</p>
+                    <p style="color:#94a3b8; font-size:0.9rem;">Menjurus kepada tiga pemisahan sub-topik: Punca (Sebab), Akibat (Impak Domino), serta Langkah (Solusi Penyelesaian Intervensi).</p>
+                </div>
+                <div class="interactive-box">
+                    <h3>Simulasi Interaktif (Aktiviti Asal)</h3>
+                    <p>Bina perenggan karangan lengkap mengikut kerangka PAL. Tema: <em>Gejala Buli Siber</em>.</p>
+                    
+                    <form onsubmit="prosesAktivitiM4(event)">
+                        <label><strong>1. Punca (P)</strong></label>
+                        <textarea id="m4-act-p" rows="2" placeholder="Huraikan faktor berlakunya buli siber..." required></textarea>
+                        
+                        <label><strong>2. Akibat (A)</strong></label>
+                        <textarea id="m4-act-a" rows="2" placeholder="Huraikan kesan perbuatan ini kepada mangsa..." required></textarea>
+                        
+                        <label><strong>3. Langkah (L)</strong></label>
+                        <textarea id="m4-act-l" rows="2" placeholder="Cadangkan tindakan untuk mengatasinya..." required></textarea>
+                        
+                        <button type="submit" class="btn-action">📝 Integrasi Struktur Blok Karangan</button>
+                    </form>
+                    <div id="res-act-m4" class="result-box"></div>
+
+                    <div class="assessment-zone">
+                        <h4>Task Penilaian 4 (Klasifikasi Struktur Esei)</h4>
+                        <div class="simulasi-teks" style="border-left-color: var(--neon-green);">
+                            <strong>Kenyataan Esei:</strong> "Pihak kementerian bersama agensi multimedia mestilah menguatkuastan undang-undang siber secara berkala serta mengadakan kempen kesedaran digital..."
+                        </div>
+                        <form onsubmit="semakKaranganPAL(event)">
+                            <label>Klasifikasikan tugasan komponen struktur penulisan bagi ayat pengukuhan di atas:</label>
+                            <select id="ans-m4" required>
+                                <option value="">-- Sila Pilih Komponen PAL --</option>
+                                <option value="salah_1">Punca (P) - Faktor permulaan isu</option>
+                                <option value="salah_2">Akibat (A) - Impak / kesan berantai</option>
+                                <option value="betul">Langkah (L) - Tindakan / solusi penyelesaian</option>
+                            </select>
+                            <button type="submit" class="btn-action" style="background:linear-gradient(90deg, #1e7e34, #39ff14); color:#000; border-color:var(--neon-green);">Sintesis Struktur Karangan</button>
+                        </form>
+                        <div id="res-m4" class="quiz-result"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>OPD Pembelajaran Bahasa Melayu Moden v5.1</strong>. Hak Cipta Terpelihara.</p>
+        <p>Membentuk Minda Kritis Melalui Pendekatan <span class="highlight">PAL</span>, <span class="highlight">5W1H</span>, <span class="highlight">SMB</span>, dan <span class="highlight">PMI</span>.</p>
+    </footer>
+
+    <script>
+        function switchTab(moduleName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(moduleName).style.display = "block";
+            document.getElementById(moduleName).classList.add("active");
+            
+            var activeMainBtn = document.querySelector(`.tab-btn[data-target="${moduleName}"]`);
+            if (activeMainBtn) { activeMainBtn.classList.add("active"); }
+            document.getElementById("content-area").scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function playAudioMendengar() {
+            let teksBerita = "Unit Pengurusan Bencana melaporkan limpahan air sungai yang drastik akibat hujan tanpa henti menjadi punca utama kejadian banjir kilat di Kampung Sentosa semalam.";
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                let utterance = new SpeechSynthesisUtterance(teksBerita);
+                utterance.lang = 'ms-MY';
+                utterance.rate = 0.88;
+                utterance.pitch = 1.0;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Simulasi Suara AI (ms-MY): " + teksBerita);
+            }
+        }
+
+        function prosesAktivitiM1(e) { e.preventDefault(); displayLogBox("res-act-m1", "<strong>Sistem Log:</strong> Respons draf jawapan bertingkat (SMB) murid telah berjaya diproses secara lokal ke dalam pangkalan data kognitif."); }
+        
+        function prosesAktivitiM2(e) { 
+            e.preventDefault(); 
+            let plus = document.getElementById("m2-act-p").value;
+            let minus = document.getElementById("m2-act-m").value;
+            let interesting = document.getElementById("m2-act-i").value;
+            
+            let skripUcapan = `<strong>📢 HASIL JANAAN SKRIP LISAN (PMI):</strong><br><br>` +
+                              `\"Selamat sejahtera dan salam siber. Berkenaan isu pelaksanaan sekolah 4 hari seminggu, terdapat beberapa sudut pandang utama yang boleh diketengahkan. ` +
+                              `Dari aspek kelebihan <strong>(Plus)</strong>, perkara ini amat baik kerana <em>\${plus}</em>. ` +
+                              `Walau bagaimanapun, kita tidak boleh menafikan kelemahannya <strong>(Minus)</strong> yang mana isu ini boleh mengakibatkan <em>\${minus}</em>. ` +
+                              `Namun, apa yang paling menarik <strong>(Interesting)</strong> untuk kita fahami bersama ialah <em>\${interesting}</em>. ` +
+                              `Kesimpulannya, penilaian menyeluruh berasaskan rangka PMI ini amat penting sebelum sebarang ketetapan mutlak dilaksanakan.\"`;
+            
+            displayLogBox("res-act-m2", skripUcapan); 
+        }
+        
+        function prosesAktivitiM3(e) { e.preventDefault(); displayLogBox("res-act-m3", "<strong>Sistem Log:</strong> Parameter pengekstrakan maklumat petikan berita 5W1H berjaya direkodkan."); }
+        
+        // Fungsi Penambahbaikan Baharu: Mengintegrasikan isi input PAL menjadi sebuah perenggan esei lengkap
+        function prosesAktivitiM4(e) { 
+            e.preventDefault(); 
+            let punca = document.getElementById("m4-act-p").value.trim();
+            let akibat = document.getElementById("m4-act-a").value.trim();
+            let langkah = document.getElementById("m4-act-l").value.trim();
+            
+            let perengganGabungan = `<strong>✨ HASIL INTEGRASI STRUKTUR PERENGGAN (PAL):</strong><br><br>` +
+                                    `Antara punca utama berlakunya gejala buli siber termasuklah <em>${punca}</em>. ` +
+                                    `Perkara ini sekiranya dibiarkan berlarutan akan mengakibatkan <em>${akibat}</em>. ` +
+                                    `Oleh itu, pelbagai langkah pragmatik mestilah diatur bagi membendung masalah ini, antaranya termasuklah dengan <em>${langkah}</em>.`;
+            
+            displayLogBox("res-act-m4", perengganGabungan); 
+        }
+        
+        function displayLogBox(id, txt) {
+            let b = document.getElementById(id);
+            b.style.display = "block";
+            b.innerHTML = txt;
+        }
+
+        function semakModul1(event) {
+            event.preventDefault();
+            let jawapan = document.getElementById("ans-m1").value;
+            let resultBox = document.getElementById("res-m1");
+            resultBox.style.display = "block";
+            if (jawapan === "betul") {
+                resultBox.className = "quiz-result betul";
+                resultBox.innerHTML = "SYSTEM STATUS: DATA SAH (BETUL) <br> Syabas! Anda berjaya mengekstrak maklumat punca daripada audio sebutan Melayu dengan tepat.";
+            } else {
+                resultBox.className = "quiz-result salah";
+                resultBox.innerHTML = "SYSTEM STATUS: RALAT DATA (SALAH) <br> Kurang tepat. Sila dengar semula simulasi audio atau perhatikan kata kunci 'hujan tanpa henti'.";
+            }
+        }
+
+        function semakModul2(event) {
+            event.preventDefault();
+            let jawapan = document.getElementById("ans-m2").value;
+            let resultBox = document.getElementById("res-m2");
+            resultBox.style.display = "block";
+            if (jawapan === "betul") {
+                resultBox.className = "quiz-result betul";
+                resultBox.innerHTML = "SYSTEM STATUS: DATA SAH (BETUL) <br> Tepat sekali! Keburukan / impak negatif dikelaskan di bawah komponen Minus (M).";
+            } else {
+                resultBox.className = "quiz-result salah";
+                resultBox.innerHTML = "SYSTEM STATUS: RALAT DATA (SALAH) <br> Klasifikasi gagal. Risiko kerugian pemikiran kognitif bersifat negatif.";
+            }
+        }
+
+        function semakModul3(event) {
+            event.preventDefault();
+            let jawapan = document.getElementById("ans-m3").value;
+            let resultBox = document.getElementById("res-m3");
+            resultBox.style.display = "block";
+            if (jawapan === "betul") {
+                resultBox.className = "quiz-result betul";
+                resultBox.innerHTML = "SYSTEM STATUS: DATA SAH (BETUL) <br> Bijak! Bukit Antarabangsa merupakan parameter koordinat lokasi utama (Where) berdasarkan teks berita tersebut.";
+            } else {
+                resultBox.className = "quiz-result salah";
+                resultBox.innerHTML = "SYSTEM STATUS: RALAT DATA (SALAH) <br> Gagal memetakan lokasi. Kuala Lumpur hanyalah pangkalan lokasi agensi media melaporkan berita.";
+            }
+        }
+
+        function semakKaranganPAL(event) {
+            event.preventDefault();
+            let jawapan = document.getElementById("ans-m4").value;
+            let resultBox = document.getElementById("res-m4");
+            resultBox.style.display = "block";
+            if (jawapan === "betul") {
+                resultBox.className = "quiz-result betul";
+                resultBox.innerHTML = "SYSTEM STATUS: DATA SAH (BETUL) <br> Cemerlang! Arahan sintesis 'mestilah menguatkuasakan' mewakili komponen Langkah (L) solusi.";
+            } else {
+                resultBox.className = "quiz-result salah";
+                resultBox.innerHTML = "SYSTEM STATUS: RALAT DATA (SALAH) <br> Ralat analisis struktur. Sila fahami kata kunci tindakan berbentuk penyelesaian.";
+            }
+        }
+    </script>
+</body>
+</html>
